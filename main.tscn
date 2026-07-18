@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://6yd72jfreba3"]
+
+[ext_resource type="Script" uid="uid://crwj3jdqs7mc3" path="res://bridge.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://dwnwbihdmuh3a" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ca1gtgbts5a33" path="res://player.tscn" id="3_kek77"]
+[ext_resource type="Script" uid="uid://dxtwqn3i082ap" path="res://book_pedestal.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ly13yxinwfi5" path="res://camera_rig.tscn" id="4_4c57u"]
+[ext_resource type="Script" uid="uid://edtu6523golt" path="res://platform_boundary.gd" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://cbaopyokvdp7h" path="res://arch.gd" id="6_5vw27"]
+[ext_resource type="Script" uid="uid://burm8kyeoe87i" path="res://pedestal_ring.gd" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://byugw0robwov0" path="res://arch2.gd" id="8_kek77"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
+height = 0.6
+radius = 6.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g4v7s"]
+top_radius = 6.0
+bottom_radius = 6.0
+height = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 4.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yf5fn"]
+bottom_radius = 0.7
+height = 1.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+size = Vector3(0.6, 0.15, 0.45)
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+background_color = Color(0.078431375, 0.047058824, 0.13333334, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22745098, 0.1882353, 0.3764706, 1)
+ambient_light_energy = 0.9
+fog_enabled = true
+fog_light_color = Color(0.10980392, 0.07058824, 0.1882353, 1)
+fog_density = 0.15
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yf5fn"]
+height = 1.3
+radius = 0.7
+
+[node name="Main" type="Node3D" unique_id=1515471225]
+script = ExtResource("1_lquwl")
+
+[node name="Bridge" type="StaticBody3D" parent="." unique_id=1439982141]
+script = ExtResource("1_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1937069065]
+
+[node name="Player" parent="." unique_id=1252914400 instance=ExtResource("3_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CameraRig" parent="." unique_id=2085427606 instance=ExtResource("4_4c57u")]
+
+[node name="Platform" type="StaticBody3D" parent="." unique_id=1726679359]
+script = ExtResource("5_7mycd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=717352253]
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform" unique_id=483865299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23)
+mesh = SubResource("CylinderMesh_g4v7s")
+
+[node name="Arch" type="StaticBody3D" parent="Platform" unique_id=1372618762]
+script = ExtResource("6_5vw27")
+radius = 4.0
+
+[node name="BookPedestal" type="Area3D" parent="." unique_id=1615283837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -22)
+script = ExtResource("4_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BookPedestal" unique_id=272940110]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="Base" type="MeshInstance3D" parent="BookPedestal" unique_id=2037885959]
+mesh = SubResource("CylinderMesh_yf5fn")
+
+[node name="Book" type="MeshInstance3D" parent="BookPedestal" unique_id=2086300531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_yf5fn")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="BookPedestal/Book" unique_id=331187968]
+light_color = Color(0.8507101, 0.48342097, 0.22872978, 1)
+
+[node name="Arch" type="StaticBody3D" parent="BookPedestal" unique_id=512865277]
+script = ExtResource("8_kek77")
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=466227963]
+visible = false
+
+[node name="Panel" type="Control" parent="MainMenu" unique_id=239477609]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MainMenu/Panel" unique_id=614208503]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseButtons" type="VBoxContainer" parent="MainMenu/Panel" unique_id=819213878]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.5
+offset_top = -33.0
+offset_right = 38.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContinueButton" type="Button" parent="MainMenu/Panel/PauseButtons" unique_id=1410051727]
+layout_mode = 2
+text = "Keep Dreaming"
+
+[node name="Save" type="Button" parent="MainMenu/Panel/PauseButtons" unique_id=549909722]
+layout_mode = 2
+text = "Save_Memories"
+
+[node name="ExitButton" type="Button" parent="MainMenu/Panel/PauseButtons" unique_id=396535556]
+layout_mode = 2
+text = "Escape"
+
+[node name="StartButtons" type="VBoxContainer" parent="MainMenu/Panel" unique_id=1905835644]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGameButton" type="Button" parent="MainMenu/Panel/StartButtons" unique_id=1642846884]
+layout_mode = 2
+text = "Wake Up"
+
+[node name="LoadGameButton" type="Button" parent="MainMenu/Panel/StartButtons" unique_id=1638271336]
+layout_mode = 2
+text = "Back To Memories"
+
+[node name="ExitButton2" type="Button" parent="MainMenu/Panel/StartButtons" unique_id=1503685901]
+layout_mode = 2
+text = "Escape"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1506743291]
+environment = SubResource("Environment_g4v7s")
+
+[node name="PedestalCollision" type="StaticBody3D" parent="." unique_id=1070384047]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PedestalCollision" unique_id=517830580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22)
+shape = SubResource("CylinderShape3D_yf5fn")
+
+[node name="PedestalRing" type="StaticBody3D" parent="." unique_id=1597640463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22)
+script = ExtResource("8_5vw27")
+radius = 5.0
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=385287700]
+layer = 10
+
+[node name="FadeRect" type="ColorRect" parent="Fade" unique_id=554860119]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1518693243]
+
+[node name="InteractPrompt" type="Label" parent="HUD" unique_id=1414615467]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.5
+offset_top = -23.0
+offset_right = 69.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9411765, 0.8627451, 0.6901961, 1)
+theme_override_font_sizes/font_size = 20
+text = "[E] Open the book"
+
+[node name="FragmentCounter" type="Label" parent="HUD" unique_id=801551572]
+offset_right = 124.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.9411765, 0.8627451, 0.6901961, 1)
+theme_override_font_sizes/font_size = 20
+text = "Memories:  0/12"

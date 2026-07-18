@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1twfgb8jtes7"]
+
+[ext_resource type="Script" uid="uid://bo78ydago682t" path="res://painting.gd" id="1_vqd24"]
+
+[node name="Painting" type="Area3D" unique_id=299237784]
+script = ExtResource("1_vqd24")

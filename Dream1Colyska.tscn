@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bx5gyfjbjp6g1"]
+
+[ext_resource type="Script" uid="uid://ocquhnnv5nv3" path="res://dream_1_colyska.gd" id="1_xxvtt"]
+[ext_resource type="PackedScene" uid="uid://ca1gtgbts5a33" path="res://player.tscn" id="2_oxm4w"]
+[ext_resource type="PackedScene" uid="uid://ly13yxinwfi5" path="res://camera_rig.tscn" id="3_65s00"]
+[ext_resource type="PackedScene" uid="uid://c1twfgb8jtes7" path="res://painting.tscn" id="4_65s00"]
+[ext_resource type="Script" uid="uid://c35sh3tp10qu3" path="res://corridor.gd" id="5_jmqce"]
+[ext_resource type="Script" uid="uid://cnkrtwrqetkr" path="res://collectible.gd" id="6_jmqce"]
+
+[node name="Dream1Colyska" type="Node3D" unique_id=1334771359]
+script = ExtResource("1_xxvtt")
+
+[node name="Player" parent="." unique_id=1252914400 instance=ExtResource("2_oxm4w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 53)
+
+[node name="CameraRig" parent="." unique_id=2085427606 instance=ExtResource("3_65s00")]
+
+[node name="Room" type="Node3D" parent="." unique_id=207108371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+script = ExtResource("1_xxvtt")
+
+[node name="Painting" parent="." unique_id=299237784 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.85, 1.6, 27)
+
+[node name="Painting2" parent="." unique_id=1189856976 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.85, 1.6, 23)
+
+[node name="Painting3" parent="." unique_id=1073087452 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.85, 1.6, 19)
+
+[node name="Painting4" parent="." unique_id=966807379 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.85, 1.6, 15)
+
+[node name="Painting5" parent="." unique_id=966969999 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.85, 1.6, 11)
+
+[node name="Painting6" parent="." unique_id=1537396096 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.85, 1.6, 31)
+
+[node name="Painting7" parent="." unique_id=1191390820 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.85, 1.6, 35)
+
+[node name="Painting8" parent="." unique_id=1954382926 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.85, 1.6, 39)
+
+[node name="Painting9" parent="." unique_id=622320550 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.85, 1.6, 43)
+
+[node name="Painting10" parent="." unique_id=1660293197 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.85, 1.6, 47)
+
+[node name="Painting11" parent="." unique_id=1234365827 instance=ExtResource("4_65s00")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.85, 1.6, 51)
+
+[node name="Corridor" type="StaticBody3D" parent="." unique_id=1457149850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 55)
+script = ExtResource("5_jmqce")
+length = 45.0
+
+[node name="Collectible" type="Area3D" parent="." unique_id=1762270391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -78)
+script = ExtResource("6_jmqce")
+
+[node name="SceneUI" type="CanvasLayer" parent="." unique_id=1401447063]
+
+[node name="FadeRect" type="ColorRect" parent="SceneUI" unique_id=955073758]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="ItemPrompt" type="Label" parent="SceneUI/FadeRect" unique_id=1226729485]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[E] Take"
